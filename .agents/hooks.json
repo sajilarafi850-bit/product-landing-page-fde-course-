@@ -1,0 +1,27 @@
+{
+  "headphone-guardrails": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/guardrails.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "headphone-session-context": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./hooks/session-start.mjs",
+        "timeout": 10
+      }
+    ]
+  }
+}

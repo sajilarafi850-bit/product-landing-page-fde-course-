@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --color-bg-dark: #0b0a1a;
+  --color-bg-surface: #14122e;
+  --color-neon-pink: #ff2e93;
+  --color-neon-violet: #7c3aed;
+  --color-neon-cyan: #00e5ff;
+  --color-neon-coral: #ff7a3d;
+  --color-neon-amber: #ffbe0b;
+
+  /* Custom Animations */
+  --animate-orb-float: orb-float 12s ease-in-out infinite;
+  --animate-orb-drift: orb-drift 16s ease-in-out infinite;
+  --animate-gradient-x: gradient-x 6s ease infinite;
+  --animate-float-slow: float-slow 5.5s ease-in-out infinite;
+  --animate-float-badge: float-badge 4s ease-in-out infinite;
+  --animate-float-badge-delayed: float-badge 4.6s ease-in-out 1.2s infinite;
+  --animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
+  --animate-ken-burns: ken-burns 14s ease-in-out infinite alternate;
+  --animate-text-swap: text-swap 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-modal-in: modal-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shimmer: shimmer 3.5s linear infinite;
+
+  @keyframes orb-float {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    33% {
+      transform: translate3d(38px, -28px, 0) scale(1.08);
+    }
+    66% {
+      transform: translate3d(-24px, 24px, 0) scale(0.95);
+    }
+  }
+
+  @keyframes orb-drift {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(-44px, -32px, 0) scale(1.12) rotate(12deg);
+    }
+  }
+
+  @keyframes gradient-x {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes float-slow {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-12px) rotate(0.8deg);
+    }
+  }
+
+  @keyframes float-badge {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 0.7;
+      transform: scale(0.97);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+  }
+
+  @keyframes ken-burns {
+    0% {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    100% {
+      transform: scale(1.07) translate3d(-1.5%, -1%, 0);
+    }
+  }
+
+  @keyframes text-swap {
+    0% {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(6px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes modal-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.94) translateY(12px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-120%) skewX(-18deg);
+    }
+    100% {
+      transform: translateX(220%) skewX(-18deg);
+    }
+  }
+}
+
+/* Flowing Musical Notes Background Animation */
+@keyframes note-flow {
+  0% {
+    transform: translate3d(-12vw, 24px, 0) rotate(-10deg) scale(0.88);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--note-opacity, 0.55);
+  }
+  35% {
+    transform: translate3d(28vw, -26px, 0) rotate(6deg) scale(1.04);
+  }
+  65% {
+    transform: translate3d(68vw, 20px, 0) rotate(-6deg) scale(0.96);
+  }
+  88% {
+    opacity: var(--note-opacity, 0.55);
+  }
+  100% {
+    transform: translate3d(112vw, -18px, 0) rotate(10deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+.music-note-flow {
+  animation-name: note-flow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Base layer defaults */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-dark);
+    color: #ffffff;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Subtle animated background grid pattern */
+.bg-neon-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Animated flowing gradient text */
+.gradient-text-animated {
+  background: linear-gradient(120deg, #ff2e93, #7c3aed, #00e5ff, #ff7a3d, #ff2e93);
+  background-size: 250% 250%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-x 6s ease infinite;
+}
+
+/* Scroll-triggered reveal transition */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+  }
+}
